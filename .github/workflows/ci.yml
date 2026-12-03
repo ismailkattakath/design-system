@@ -36,7 +36,7 @@ jobs:
     timeout-minutes: 2
     steps:
       # `expect` holds a deliberate SECOND copy of the heavy jobs' `if:`. If they drift, gate goes red.
-      - uses: kattakath/.github/actions/gate@3d5ad5b9e04c853dbb0d82446255c9ef9230332a
+      - uses: kattakath/.github/actions/gate@e9f9be9957f82bafcc45a17361b8f4c07cf8e280
         with:
           needs: ${{ toJSON(needs) }}
           expect: >-
@@ -63,6 +63,6 @@ jobs:
     # on both Linux arches. all-systems-eval first evaluates every output on every declared
     # system, built nowhere (darwin included); then each leg builds its own system's checks:
     # treefmt, version-header and the repo-kit drift checks (files:<path>).
-    uses: kattakath/.github/.github/workflows/nix-flake-check.yml@b62733e73be3432a47a4450250b013b2c2bb10ab # main
+    uses: kattakath/.github/.github/workflows/nix-flake-check.yml@e9f9be9957f82bafcc45a17361b8f4c07cf8e280 # main
     with:
       all-systems-eval: true
