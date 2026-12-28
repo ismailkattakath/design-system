@@ -74,7 +74,8 @@
             in
             pkgs.runCommandLocal "version-header" { } ''
               css=$(head -n 1 ${src}/duochrome.css | sed -n 's/.*Duochrome design system, v\([0-9][0-9.]*\)$/\1/p')
-              log=$(sed -n 's/^## \([0-9][0-9.]*\) .*/\1/p' ${src}/CHANGELOG.md | head -n 1)
+              # Capture first, then take line 1: `sed | head` under pipefail can SIGPIPE sed.
+              read -r log <<<"$(sed -n 's/^## \([0-9][0-9.]*\) .*/\1/p' ${src}/CHANGELOG.md)" || true
               if [ -z "$css" ] || [ "$css" != "$log" ]; then
                 echo "duochrome.css line 1 names v''${css:-?}; CHANGELOG.md's top release is ''${log:-?}" >&2
                 exit 1
