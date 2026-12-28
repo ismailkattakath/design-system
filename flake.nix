@@ -33,6 +33,23 @@
           year = "2026";
           holder = "Ismail Kattakath";
         };
+        # The fleet's .gitignore baseline plus this repository's own build and sync outputs.
+        gitignore = {
+          enable = true;
+          extra = ''
+            ds-bundle/
+            .ds-sync/
+            .design-sync/.cache/
+            .design-sync/learnings/
+            .design-sync/node_modules
+            .claude/worktrees/
+          '';
+        };
+        # .claude/settings.json with the fleet's attribution block (no AI trailers or footers).
+        claude.enable = true;
+        # The repo-shape check: CLAUDE.md, the attribution block, LICENSE, the shared CI jobs,
+        # and kattakath/.github pins no more than one release behind.
+        shape.enable = true;
       };
 
       perSystem =
@@ -63,6 +80,26 @@
                 exit 1
               fi
               touch "$out"
+            '';
+
+          # The rule weights README.md and the Claude Design upload header restate must equal
+          # duochrome.css's --rule-* tokens; the component count must agree across
+          # .design-sync/config.json and NOTES.md (scripts/doc-facts.py).
+          checks.doc-facts =
+            let
+              src = lib.fileset.toSource {
+                root = ./.;
+                fileset = lib.fileset.unions [
+                  ./duochrome.css
+                  ./README.md
+                  ./.design-sync/conventions.md
+                  ./.design-sync/config.json
+                  ./.design-sync/NOTES.md
+                ];
+              };
+            in
+            pkgs.runCommandLocal "doc-facts" { nativeBuildInputs = [ pkgs.python3 ]; } ''
+              python3 -I ${./scripts/doc-facts.py} ${src} > "$out"
             '';
         };
     };
