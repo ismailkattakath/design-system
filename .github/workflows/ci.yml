@@ -26,12 +26,12 @@ permissions:
 jobs:
   # gitleaks over all history, through the ONE shared reusable (kattakath/.github gitleaks.yml).
   gitleaks:
-    uses: kattakath/.github/.github/workflows/gitleaks.yml@840fc2eb3b0fd704ce0ed50a8ff8a7643dafff3a # v1.2.3
+    uses: kattakath/.github/.github/workflows/gitleaks.yml@72ee7b2a4568ec6f409ccdd836cb66edbf96dead # v1.4.0
 
   # The fleet's ONE flake-check (kattakath/nix-config ADR-016): treefmt, version-header, the
   # doc-fact checks, repo-shape and the repo-kit drift checks (files:<path>).
   flake-check:
-    uses: kattakath/.github/.github/workflows/nix-flake-check.yml@840fc2eb3b0fd704ce0ed50a8ff8a7643dafff3a # v1.2.3
+    uses: kattakath/.github/.github/workflows/nix-flake-check.yml@72ee7b2a4568ec6f409ccdd836cb66edbf96dead # v1.4.0
     with:
       all-systems-eval: true
 
@@ -45,7 +45,7 @@ jobs:
       # hook, because Codespaces pushes and squash merges skip every local hook.
       - uses: ismailkattakath/repo-kit/actions/no-ai-trailer@9edbc53771407313ea60dbb517817d410fd434ac # v1.0.0
       - if: ${{ !cancelled() }}
-        uses: kattakath/.github/actions/gate@840fc2eb3b0fd704ce0ed50a8ff8a7643dafff3a # v1.2.3
+        uses: kattakath/.github/actions/gate@72ee7b2a4568ec6f409ccdd836cb66edbf96dead # v1.4.0
         with:
           needs: ${{ toJSON(needs) }}
           expect: '{"gitleaks": true, "flake-check": true}'
