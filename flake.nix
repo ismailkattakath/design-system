@@ -53,11 +53,62 @@
       };
 
       perSystem =
-        { lib, pkgs, ... }:
+        {
+          config,
+          lib,
+          pkgs,
+          ...
+        }:
         {
           repoKit = {
             devPackages = [ pkgs.git ];
             requiredBins = [ "git" ];
+          };
+
+          # The Claude Design upload (ds-bundle/), built from duochrome.css, the upload header
+          # and the committed cards (scripts/ds-bundle.py). The fonts are Google Fonts' latin
+          # variable subsets, pinned by hash (the files the hand-built upload shipped).
+          packages.ds-bundle =
+            let
+              src = lib.fileset.toSource {
+                root = ./.;
+                fileset = lib.fileset.unions [
+                  ./duochrome.css
+                  ./.design-sync/conventions.md
+                  ./.design-sync/NOTES.md
+                  ./.design-sync/cards
+                ];
+              };
+              roboto = pkgs.fetchurl {
+                url = "https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3yUBHMdazQ.woff2";
+                sha256 = "0a44e0bb6ba5c8537e8814c148ef7755f1bce12112361231f595ecc584a18d7a";
+              };
+              mono = pkgs.fetchurl {
+                url = "https://fonts.gstatic.com/s/robotomono/v31/L0x5DF4xlVMF-BfR8bXMIjhLq3-cXbKD.woff2";
+                sha256 = "2ed6ac9efae6d21f51b2946176a0eef79a4043d643f9ac976e66d7fc4d57803a";
+              };
+            in
+            pkgs.runCommandLocal "ds-bundle" { nativeBuildInputs = [ pkgs.python3 ]; } ''
+              python3 -I ${./scripts/ds-bundle.py} ${src} "$out" ${roboto} ${mono}
+            '';
+          # Every flake check builds it, so a change to duochrome.css, the header or a card that
+          # breaks the upload fails CI.
+          checks.ds-bundle = config.packages.ds-bundle;
+
+          # `nix run .#ds-bundle [dir]`: write the upload to ./ds-bundle (or dir). The manual
+          # render screenshots (_screenshots/) of an earlier build are kept.
+          apps.ds-bundle.program = pkgs.writeShellApplication {
+            name = "ds-bundle";
+            text = ''
+              target=''${1:-ds-bundle}
+              next=$(mktemp -d "''${target%/}.next.XXXX")
+              cp -R ${config.packages.ds-bundle}/. "$next/"
+              chmod -R u+w "$next"
+              if [ -d "$target/_screenshots" ]; then mv "$target/_screenshots" "$next/"; fi
+              rm -rf "$target"
+              mv "$next" "$target"
+              echo "ds-bundle: wrote $target"
+            '';
           };
 
           # The version a consumer's pin checks (`head -n 1 | grep "Duochrome design system,

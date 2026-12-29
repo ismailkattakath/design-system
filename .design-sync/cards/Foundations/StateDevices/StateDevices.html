@@ -1,0 +1,35 @@
+<!-- @dsCard group="Foundations" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StateDevices — Duochrome</title>
+<link rel="stylesheet" href="../../../styles.css">
+<style>
+  body { margin: 0; padding: 40px; }
+  .demo { display: flex; flex-direction: column; gap: 28px; align-items: flex-start; }
+  .demo-row { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
+  .rule { width: 320px; }
+  .rule > div { border-bottom-style: solid; border-bottom-color: currentColor; padding-bottom: 8px; margin-bottom: 4px; }
+  .hatch-swatch { width: 120px; height: 72px; border: var(--rule-base) solid var(--ink); background: var(--hatch); }
+</style>
+</head>
+<body>
+<div class="demo">
+  <div>
+    <p class="dc-label" style="margin-bottom:12px">Rule weights</p>
+    <div class="rule">
+      <div style="border-bottom-width:var(--rule-hair)"><span class="dc-meta">1px · hair — list divider</span></div>
+      <div style="border-bottom-width:var(--rule-base)"><span class="dc-meta">2px · base — panels & controls</span></div>
+      <div style="border-bottom-width:var(--rule-loud)"><span class="dc-meta">4px · loud — section / error / destructive</span></div>
+      <div style="border-bottom-width:var(--rule-bar)"><span class="dc-meta">12px · bar — one deliberate punctuation</span></div>
+    </div>
+  </div>
+  <div>
+    <p class="dc-label" style="margin-bottom:12px">45° hatch — disabled / empty / uncommitted</p>
+    <div class="hatch-swatch"></div>
+  </div>
+</div>
+</body>
+</html>

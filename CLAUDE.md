@@ -6,8 +6,9 @@ cannot learn from the code. README.md says what Duochrome is.
 ## Commands
 
 - `nix develop` (or direnv): the dev shell.
-- `nix flake check`: every check: treefmt, `version-header`, `doc-facts`, `repo-shape` and
-  the drift checks on the files repo-kit generates.
+- `nix flake check`: every check: treefmt, `version-header`, `doc-facts`, `ds-bundle`,
+  `repo-shape` and the drift checks on the files repo-kit generates.
+- `nix run .#ds-bundle`: build the Claude Design upload into `ds-bundle/`.
 - `nix run .#write-files`: regenerate .envrc, .editorconfig, .gitignore,
   .devcontainer/devcontainer.json, .github/dependabot.yml and .claude/settings.json from the
   `repoKit` options in flake.nix. Edit the options, never those files. LICENSE is not
@@ -23,7 +24,8 @@ cannot learn from the code. README.md says what Duochrome is.
 - **Doc facts follow the CSS.** README.md and `.design-sync/conventions.md` restate the
   laws and state devices; the `doc-facts` check holds their rule weights, ink/ground, Roboto
   weights, hatch width, device list and law count to `duochrome.css` and to each other.
-- `.design-sync/` holds the Claude Design upload notes; `ds-bundle/` is its local,
-  untracked build output (see `.design-sync/NOTES.md`).
+- `.design-sync/` holds the Claude Design upload's sources (header, taxonomy, `cards/`);
+  `nix run .#ds-bundle` builds it into the untracked `ds-bundle/` (the `ds-bundle` check
+  builds it in CI). See `.design-sync/NOTES.md`.
 - Commits and PRs carry no AI attribution (.claude/settings.json sets it; CI's no-ai-trailer
   step enforces it).

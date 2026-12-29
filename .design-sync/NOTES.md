@@ -7,7 +7,7 @@ Duochrome is a **CSS-only design system** — a single hand-authored
 package, no `package.json`, no `dist/`, no React**. The design-sync converter
 (`package-build.mjs`) bundles a compiled JS `dist/` into `_ds_bundle.js`; with no
 JS to bundle it cannot run here (`[NO_DIST]` / `[ZERO_MATCH]`). So the upload is
-**hand-produced** into `ds-bundle/`, matching the upload contract by hand:
+built by **`scripts/ds-bundle.py`** into `ds-bundle/`, matching the upload contract:
 
 - `styles.css` → `@import`s `fonts/fonts.css` then `_ds_bundle.css`. This import
   closure is the entire look a rendered design receives.
@@ -27,20 +27,25 @@ Foundations: Typescale, Inversion, StateDevices · Actions: Button · Forms: Fie
 · Data: Table, Chip · Surfaces: Card, ListRow, Modal, Toast, EmptyState,
 SectionHeader. Groups map to the `@dsCard group="…"` value on each card.
 
-## How to reproduce the build (scratchpad scripts drove it)
+## How to build it: `nix run .#ds-bundle`
 
-1. Fonts: fetch Google Fonts css2 with a Chrome UA (→ woff2), dedupe to one
-   variable file per family, write `fonts/fonts.css` with `font-weight` ranges.
-2. `cp duochrome.css ds-bundle/_ds_bundle.css`; write `styles.css` + empty
-   `_ds_bundle.js` (with the `/* @ds-bundle: {…} */` header).
-3. Generate the 13 component dirs (`.html`/`.prompt.md`/`.d.ts`).
-4. Render + eyeball every `.html`. **No playwright/chromium here** — used the
-   installed **Google Chrome.app** headless: `--headless=old` (NOT `=new`, which
-   hangs), local `file://` URLs with the **`ds-bundle/` prefix** (two renders
-   failed to `ERR_FILE_NOT_FOUND` from a dropped prefix), poll for the PNG then
-   `kill -9` (Chrome hangs on teardown after writing the screenshot).
-5. Generate `README.md` (= `.design-sync/conventions.md` header + component
-   index) and `_ds_sync.json`.
+The build is code: `scripts/ds-bundle.py`, run by the flake's `ds-bundle` package.
+`nix run .#ds-bundle` writes `ds-bundle/`; `nix flake check` builds it on every
+change, so a card, header or CSS change that breaks the upload fails CI.
+
+- Sources: `duochrome.css`, this file's taxonomy (group order and names),
+  `conventions.md` (the README header), and the cards in `cards/<Group>/<Name>/`.
+  Each card's `prompt.md` line 1 becomes its README index line.
+- Fonts: Google Fonts' latin variable subsets of Roboto (v51) and Roboto Mono
+  (v31), pinned by sha256 in `flake.nix`.
+- The build was checked byte for byte against the first hand-built upload.
+
+The one manual step left: render and eyeball every `.html` card into
+`_screenshots/` (the app keeps an earlier build's screenshots). **No
+playwright/chromium here** — use the installed **Google Chrome.app** headless:
+`--headless=old` (NOT `=new`, which hangs), local `file://` URLs with the
+**`ds-bundle/` prefix** (a dropped prefix gives `ERR_FILE_NOT_FOUND`), poll for
+the PNG, then `kill -9` (Chrome hangs on teardown after writing the screenshot).
 
 ## Known render warns
 
@@ -48,16 +53,15 @@ None — all 13 cards render fully styled and graded `good`.
 
 ## Re-sync risks (what a future run must watch)
 
-- **No converter / no automated verify.** Everything here is hand-produced. A
-  re-sync must NOT expect `package-build.mjs`/`resync.mjs` to work — re-run the
-  scratchpad-style generators (or equivalent) and re-render the cards.
+- **No converter.** A re-sync must NOT expect `package-build.mjs`/`resync.mjs`
+  to work: run `nix run .#ds-bundle`, then re-render the cards.
 - **`_ds_sync.json` is off-script** (`shape:"css-manual"`). `resync.mjs` won't
   read it. It exists so a human/agent can diff content hashes (esp.
-  `duochrome.css`) to see what changed. If `duochrome.css` changes, re-copy it to
-  `_ds_bundle.css`, re-render affected cards, regenerate README + anchor.
-- **Fonts are pinned Google Fonts variable woff2** fetched at build time. Roboto
-  v51+ ships one variable file per family; if Google changes the endpoint the
-  fetch script may need adjusting. The `@font-face` uses weight *ranges*
+  `duochrome.css`) to see what changed. If `duochrome.css` changes, rebuild and
+  re-render the affected cards.
+- **Fonts are pinned Google Fonts variable woff2** (latin subset, by URL and
+  sha256 in `flake.nix`). If Google retires those URLs, re-pin them from the
+  css2 endpoint (Chrome UA). The `@font-face` uses weight *ranges*
   (`100 900`, `400 700`), so the CSS's specific weights all resolve from it.
 - **Accent `#E4002B`** is documented as optional and is NOT in `_ds_bundle.css`
   (matches the DS's own README — it's an opt-in accent layer). If the DS ever

@@ -2,7 +2,7 @@
   "projectId": "a164eb71-0d86-4bf4-b2f5-c90e63421caf",
   "shape": "package",
   "offScript": true,
-  "note": "CSS-only design system (Duochrome). No JS package; converter cannot run. Upload is hand-produced: styles.css + preview cards + conventions header. See .design-sync/NOTES.md.",
+  "note": "CSS-only design system (Duochrome). No JS package; converter cannot run. Upload is built by `nix run .#ds-bundle`: styles.css + preview cards + conventions header. See .design-sync/NOTES.md.",
   "readmeHeader": ".design-sync/conventions.md",
   "namespace": "Duochrome",
   "componentCount": 13

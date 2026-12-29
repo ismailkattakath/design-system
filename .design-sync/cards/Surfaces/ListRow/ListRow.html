@@ -1,0 +1,36 @@
+<!-- @dsCard group="Surfaces" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ListRow — Duochrome</title>
+<link rel="stylesheet" href="../../../styles.css">
+<style>
+  body { margin: 0; padding: 40px; }
+  .demo { display: flex; flex-direction: column; gap: 28px; align-items: flex-start; }
+  .demo-row { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
+  .list { width: 560px; }
+  .list .dc-row { grid-template-columns: 1fr auto auto; }
+</style>
+</head>
+<body>
+<div class="list" style="border-top: var(--rule-base) solid currentColor">
+  <a class="dc-row" href="#">
+    <span>checkout-api</span>
+    <span class="dc-chip dc-chip--on">prod</span>
+    <span class="dc-num">142 ms</span>
+  </a>
+  <a class="dc-row" href="#">
+    <span>ledger-worker</span>
+    <span class="dc-chip dc-chip--on">prod</span>
+    <span class="dc-num">88 ms</span>
+  </a>
+  <a class="dc-row" href="#">
+    <span>search-index</span>
+    <span class="dc-chip">staging</span>
+    <span class="dc-num">311 ms</span>
+  </a>
+</div>
+</body>
+</html>

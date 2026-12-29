@@ -140,7 +140,8 @@ def main():
         # "Group: A, B · Group: C" -> the names after each "Group:" label.
         names = [
             n.strip()
-            for part in head.group(2).replace("\n", " ").split("·")
+            # The list ends at the paragraph's first sentence break; prose may follow it.
+            for part in head.group(2).replace("\n", " ").split(". ", 1)[0].split("·")
             for n in part.split(":", 1)[-1].split(",")
             if n.strip()
         ]

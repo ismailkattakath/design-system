@@ -1,0 +1,32 @@
+<!-- @dsCard group="Foundations" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inversion — Duochrome</title>
+<link rel="stylesheet" href="../../../styles.css">
+<style>
+  body { margin: 0; padding: 40px; }
+  .demo { display: flex; flex-direction: column; gap: 28px; align-items: flex-start; }
+  .demo-row { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
+  .panel { padding: 28px; min-width: 260px; border: var(--rule-base) solid currentColor; }
+</style>
+</head>
+<body>
+<div class="demo-row" style="align-items:stretch;gap:24px">
+  <div class="panel">
+    <p class="dc-label">Ground surface</p>
+    <h3 class="dc-h3" style="margin:12px 0 16px">Ink on white</h3>
+    <button class="dc-btn">Deploy</button>
+    <span class="dc-chip" style="margin-left:12px">staging</span>
+  </div>
+  <div class="panel dc-invert">
+    <p class="dc-label">Inverted surface</p>
+    <h3 class="dc-h3" style="margin:12px 0 16px">White on ink</h3>
+    <button class="dc-btn">Deploy</button>
+    <span class="dc-chip dc-chip--on" style="margin-left:12px">prod</span>
+  </div>
+</div>
+</body>
+</html>

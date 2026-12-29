@@ -1,0 +1,30 @@
+<!-- @dsCard group="Data" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chip — Duochrome</title>
+<link rel="stylesheet" href="../../../styles.css">
+<style>
+  body { margin: 0; padding: 40px; }
+  .demo { display: flex; flex-direction: column; gap: 28px; align-items: flex-start; }
+  .demo-row { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
+
+</style>
+</head>
+<body>
+<div class="demo">
+  <div class="demo-row">
+    <span class="dc-chip dc-chip--on">prod</span>
+    <span class="dc-chip">staging</span>
+    <span class="dc-chip">preview</span>
+    <span class="dc-chip">read-only</span>
+  </div>
+  <div class="demo-row dc-invert" style="padding:18px">
+    <span class="dc-chip dc-chip--on">selected</span>
+    <span class="dc-chip">option</span>
+  </div>
+</div>
+</body>
+</html>

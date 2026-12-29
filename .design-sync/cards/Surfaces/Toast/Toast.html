@@ -1,0 +1,27 @@
+<!-- @dsCard group="Surfaces" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toast — Duochrome</title>
+<link rel="stylesheet" href="../../../styles.css">
+<style>
+  body { margin: 0; padding: 40px; }
+  .demo { display: flex; flex-direction: column; gap: 28px; align-items: flex-start; }
+  .demo-row { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
+  .dc-toast { max-width: 460px; display: flex; gap: 16px; align-items: center; justify-content: space-between; }
+</style>
+</head>
+<body>
+<div class="demo">
+  <div class="dc-toast" role="status">
+    <span>Deploy queued — checkout-api → prod</span>
+    <button class="dc-btn dc-btn--text">Undo</button>
+  </div>
+  <div class="dc-toast" role="status">
+    <span>Copied build ID 4f2a91c to clipboard</span>
+  </div>
+</div>
+</body>
+</html>

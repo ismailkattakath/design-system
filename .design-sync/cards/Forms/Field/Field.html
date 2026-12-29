@@ -1,0 +1,46 @@
+<!-- @dsCard group="Forms" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field — Duochrome</title>
+<link rel="stylesheet" href="../../../styles.css">
+<style>
+  body { margin: 0; padding: 40px; }
+  .demo { display: flex; flex-direction: column; gap: 28px; align-items: flex-start; }
+  .demo-row { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
+  .demo { gap: 22px; }
+  label.dc-field { min-width: 320px; }
+</style>
+</head>
+<body>
+<div class="demo">
+  <label class="dc-field">
+    <span class="dc-label">Service name</span>
+    <input class="dc-input" value="checkout-api" />
+  </label>
+  <label class="dc-field">
+    <span class="dc-label">Region</span>
+    <select class="dc-select">
+      <option>us-east-1</option>
+      <option>eu-west-2</option>
+      <option>ap-south-1</option>
+    </select>
+  </label>
+  <label class="dc-field">
+    <span class="dc-label">Release notes</span>
+    <textarea class="dc-textarea" rows="3">Cut over the payment queue to the new worker pool.</textarea>
+  </label>
+  <label class="dc-field">
+    <span class="dc-label">Replicas</span>
+    <input class="dc-input dc-input--error" value="0" />
+    <span class="dc-error">Must be at least 1</span>
+  </label>
+  <label class="dc-field">
+    <span class="dc-label">Cluster (locked)</span>
+    <input class="dc-input" value="prod-eu" disabled />
+  </label>
+</div>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!-- @dsCard group="Surfaces" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EmptyState — Duochrome</title>
+<link rel="stylesheet" href="../../../styles.css">
+<style>
+  body { margin: 0; padding: 40px; }
+  .demo { display: flex; flex-direction: column; gap: 28px; align-items: flex-start; }
+  .demo-row { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
+  .dc-empty { max-width: 460px; display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+  .dc-empty > * { align-self: stretch; }
+  .dc-empty > .demo-actions { display: flex; }
+</style>
+</head>
+<body>
+<div class="dc-empty">
+  <p class="dc-label" style="margin:0">No deploys yet</p>
+  <p class="dc-body" style="margin:0">Ship your first release and it will appear in this list with live health.</p>
+  <div class="demo-actions"><button class="dc-btn dc-btn--primary">New deploy</button></div>
+</div>
+</body>
+</html>
