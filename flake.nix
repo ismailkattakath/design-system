@@ -83,8 +83,9 @@
               touch "$out"
             '';
 
-          # The rule weights README.md and the Claude Design upload header restate must equal
-          # duochrome.css's --rule-* tokens; the component count must agree across
+          # The facts README.md and the Claude Design upload header restate (rule weights,
+          # ink/ground, Roboto weights, hatch width, the four devices, the three laws) must
+          # equal duochrome.css and each other; the component count must agree across
           # .design-sync/config.json and NOTES.md (scripts/doc-facts.py).
           checks.doc-facts =
             let

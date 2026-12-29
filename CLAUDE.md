@@ -20,8 +20,9 @@ cannot learn from the code. README.md says what Duochrome is.
   its sha256, so never reformat it; any change is a release.
 - **A release** bumps line 1 of `duochrome.css` and adds the matching top entry to
   `CHANGELOG.md` (`version-header` fails when they differ).
-- **Doc facts follow the CSS.** The rule weights in README.md and
-  `.design-sync/conventions.md` must equal the `--rule-*` tokens (`doc-facts` check).
+- **Doc facts follow the CSS.** README.md and `.design-sync/conventions.md` restate the
+  laws and state devices; the `doc-facts` check holds their rule weights, ink/ground, Roboto
+  weights, hatch width, device list and law count to `duochrome.css` and to each other.
 - `.design-sync/` holds the Claude Design upload notes; `ds-bundle/` is its local,
   untracked build output (see `.design-sync/NOTES.md`).
 - Commits and PRs carry no AI attribution (.claude/settings.json sets it; CI's no-ai-trailer
