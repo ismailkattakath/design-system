@@ -10,8 +10,4 @@ result-*
 .DS_Store
 # This repository
 ds-bundle/
-.ds-sync/
-.design-sync/.cache/
-.design-sync/learnings/
-.design-sync/node_modules
 .claude/worktrees/
