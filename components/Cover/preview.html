@@ -1,0 +1,35 @@
+<!-- @dsCard height=288 -->
+<style>
+  body { overflow: hidden; }
+  .cover { position: relative; width: 960px; height: 288px; background: var(--color-paper); }
+  .art { position: absolute; top: 0; left: 480px; }
+  .dusk { fill: var(--color-sky-dusk); }
+  .sun { fill: var(--color-sun); }
+  .pale { fill: var(--color-sky-pale); }
+  .glow { fill: var(--color-sky-glow); }
+  .grass { fill: var(--color-grass); }
+  .ink { fill: var(--color-ink); }
+  .words { position: absolute; left: var(--space-6); bottom: var(--space-6); max-width: 440px; }
+  .name { font-size: 80px; line-height: 0.95; }
+  .tag { margin-top: var(--space-2); font-size: 14px; line-height: 20px; }
+</style>
+<div class="cover">
+  <!--
+    blocks       color-sky-dusk 480 x 240 (the sky), color-sun and color-sky-pale rings, color-sky-glow disc, color-grass 480 x 44
+    arrangement  one flush slab bled off the top and right edges, cut by the ground line
+    pattern      arcs, the system's own motif: flat rings of morning light, never blended
+    scales       ground rule = rule-thick; ring radii 72, 136 and 208, steps of space-2; square corners
+  -->
+  <svg class="art" viewBox="0 0 480 288" width="480" height="288" aria-hidden="true">
+    <rect class="dusk" width="480" height="240"/>
+    <path class="sun" d="M72 240a208 208 0 0 1 416 0z"/>
+    <path class="pale" d="M144 240a136 136 0 0 1 272 0z"/>
+    <path class="glow" d="M208 240a72 72 0 0 1 144 0z"/>
+    <rect class="ink" y="240" width="480" height="4"/>
+    <rect class="grass" y="244" width="480" height="44"/>
+  </svg>
+  <div class="words">
+    <h1 class="name">Kattakath</h1>
+    <p class="tag">One ink on paper. Yellow opens the page.</p>
+  </div>
+</div>

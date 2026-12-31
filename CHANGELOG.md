@@ -1,5 +1,20 @@
 # Changelog
 
+## 2.0.0 — 2026-12-31
+
+A new look, and a new name. Duochrome, black and white with monospaced labels in capitals, is
+replaced by the design system that ismail.kattakath.com has used since 2026-12-30. Nothing from
+1.x carries over: every token and class is new.
+
+- `styles.css` replaces `duochrome.css`. Its rules are the live website's, unchanged. Classes have no prefix.
+- Roboto only, sentence case. Yellow opens a page, ink closes it. Rules of 1, 2 and 4px.
+- `site.js`: the header leaves on the way down and returns on the way up.
+- The font, the logo and the crew picture are in the repository.
+- `BRAND.md` and `PICTURES.md` say how to design and draw with it.
+- 16 components, each with a guide and a live example.
+- `nix run .#ds-bundle` builds a gallery page and the upload for a Design System on claude.ai, which
+  took over from Claude Design's own site.
+
 ## 1.1.1 — 2026-11-14
 
 - Fix: a `th.dc-num` header cell kept its 11px mono label size. 1.1.0 scoped `.dc-num` to `.dc-table .dc-num`, which out-ranked `.dc-table thead th` and set it to 14px. The 14px now applies to `tbody` only.
