@@ -24,6 +24,8 @@ cannot learn from the code. README.md says what Duochrome is.
 - **Doc facts follow the CSS.** README.md and `.design-sync/conventions.md` restate the
   laws and state devices; the `doc-facts` check holds their rule weights, ink/ground, Roboto
   weights, hatch width, device list and law count to `duochrome.css` and to each other.
+- **`PICTURES.md` is the one home of the picture style** (colours, lines, robots, lettering).
+  The CSS holds only the frame, so no colour token can leak into a page.
 - `.design-sync/` holds the Claude Design upload's sources (header, taxonomy, `cards/`);
   `nix run .#ds-bundle` builds it into the untracked `ds-bundle/` (the `ds-bundle` check
   builds it in CI). See `.design-sync/NOTES.md`.

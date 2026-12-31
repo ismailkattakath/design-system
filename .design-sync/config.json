@@ -5,5 +5,5 @@
   "note": "CSS-only design system (Duochrome). No JS package; converter cannot run. Upload is built by `nix run .#ds-bundle`: styles.css + preview cards + conventions header. See .design-sync/NOTES.md.",
   "readmeHeader": ".design-sync/conventions.md",
   "namespace": "Duochrome",
-  "componentCount": 13
+  "componentCount": 14
 }

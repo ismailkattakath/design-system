@@ -1,11 +1,12 @@
-"""ds-bundle.py SRC OUT ROBOTO_WOFF2 MONO_WOFF2: build the Claude Design upload (ds-bundle/).
+"""ds-bundle.py SRC OUT ROBOTO_WOFF2 MONO_WOFF2 DISPLAY_WOFF2: build the Claude Design upload (ds-bundle/).
 
 Run by the `ds-bundle` package (flake.nix), which `nix run .#ds-bundle` writes to ./ds-bundle
 and `nix flake check` builds on every change to its inputs. Duochrome is CSS-only, so the
 design-sync converter cannot run here (.design-sync/NOTES.md); this script is the build it
-would have been. Inputs, all in the repository except the two pinned font files:
+would have been. Inputs, all in the repository except the three pinned font files:
 
   duochrome.css                    -> _ds_bundle.css, verbatim (the one source of the look)
+  PICTURES.md                      -> PICTURES.md, verbatim (the picture style)
   .design-sync/conventions.md      -> README.md header
   .design-sync/NOTES.md            -> the group order and component names (its taxonomy)
   .design-sync/cards/<G>/<N>/      -> components/<G>/<N>/<N>.{html,prompt.md,d.ts}
@@ -34,7 +35,8 @@ BUNDLE_JS = """/* @ds-bundle: {"namespace":"Duochrome","components":[],"sourceHa
 window.Duochrome=window.Duochrome||{};
 """
 
-FONTS_CSS = """/* Duochrome self-hosted fonts — Roboto + Roboto Mono (variable), by design-sync.
+FONTS_CSS = """/* Duochrome self-hosted fonts — Roboto + Roboto Mono (variable) and Big Shoulders
+   Display 900, by design-sync.
    Variable weight axis; @font-face weight range selects the shipped instances. */
 @font-face {
   font-family: 'Roboto';
@@ -49,6 +51,13 @@ FONTS_CSS = """/* Duochrome self-hosted fonts — Roboto + Roboto Mono (variable
   font-weight: 400 700;
   font-display: swap;
   src: url('./roboto-mono.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Big Shoulders Display';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url('./big-shoulders-display.woff2') format('woff2');
 }
 """
 
@@ -78,7 +87,7 @@ def taxonomy(notes):
 
 
 def main():
-    src, out, roboto, mono = (pathlib.Path(a) for a in sys.argv[1:5])
+    src, out, roboto, mono, display = (pathlib.Path(a) for a in sys.argv[1:6])
     cards = src / ".design-sync" / "cards"
     groups = taxonomy((src / ".design-sync" / "NOTES.md").read_text())
     errors = []
@@ -94,11 +103,13 @@ def main():
     (out / "fonts").mkdir()
     shutil.copyfile(roboto, out / "fonts" / "roboto.woff2")
     shutil.copyfile(mono, out / "fonts" / "roboto-mono.woff2")
+    shutil.copyfile(display, out / "fonts" / "big-shoulders-display.woff2")
     files = {
         "_ds_bundle.css": (src / "duochrome.css").read_bytes(),
         "styles.css": STYLES_CSS.encode(),
         "_ds_bundle.js": BUNDLE_JS.encode(),
         "fonts/fonts.css": FONTS_CSS.encode(),
+        "PICTURES.md": (src / "PICTURES.md").read_bytes(),
     }
 
     index = ["", "---", "", "## Components", ""]
@@ -154,6 +165,7 @@ def main():
             "_ds_bundle.js": h12(files["_ds_bundle.js"]),
             "fonts/fonts.css": h12(files["fonts/fonts.css"]),
             "README.md": h12(files["README.md"]),
+            "PICTURES.md": h12(files["PICTURES.md"]),
         },
         "components": components,
     }

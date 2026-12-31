@@ -1,6 +1,7 @@
-/* duochrome.css — Duochrome design system, v1.1.1
-   Two colours, one typeface. Ink #000, ground #fff, nothing between.
-   Load Roboto + Roboto Mono before this file. */
+/* duochrome.css — Duochrome design system, v2.0.0
+   Two colours, Roboto, and one headline face. Ink #000, ground #fff, nothing between.
+   Colour lives only inside a framed picture (.dc-frame, PICTURES.md).
+   Load Roboto + Roboto Mono + Big Shoulders Display (900) before this file. */
 
 :root {
   --ink: #000;
@@ -9,10 +10,11 @@
   /* "Roboto Fallback" is the metric-matched Arial below: the swap to Roboto reflows ~0px. */
   --font-sans: Roboto, "Roboto Fallback", Helvetica, Arial, sans-serif;
   --font-mono: "Roboto Mono", ui-monospace, monospace;
+  --font-display: "Big Shoulders Display", Impact, "Arial Narrow", sans-serif;  /* .dc-display only */
 
   --rule-hair: 1px;   /* list dividers */
   --rule-base: 2px;   /* panels, columns, controls */
-  --rule-loud: 4px;   /* section opener, error, destructive */
+  --rule-loud: 4px;   /* section opener, picture frame, large button, error, destructive */
   --rule-bar: 12px;   /* one deliberate bar per surface */
 
   /* spacing: --sN = N x 4px, always */
@@ -68,7 +70,8 @@ img, svg { display: block; max-width: 100%; }
 .dc-invert :focus-visible { outline-color: var(--ground); }
 
 /* ---------- type ---------- */
-.dc-display { font-size: 150px; font-weight: 900; line-height: .86; letter-spacing: -.045em; text-transform: uppercase; }
+/* the one biggest headline or sign on a surface; under 1.03 the lines touch */
+.dc-display { font-family: var(--font-display); font-size: 150px; font-weight: 900; line-height: 1.03; letter-spacing: .004em; }
 .dc-h1 { font-size: 72px; font-weight: 700; line-height: 1.02; letter-spacing: -.03em; }
 .dc-h2 { font-size: 38px; font-weight: 700; line-height: 1.1; letter-spacing: -.02em; }
 .dc-h3 { font-size: 24px; font-weight: 700; line-height: 1.14; letter-spacing: -.02em; }
@@ -111,6 +114,9 @@ img, svg { display: block; max-width: 100%; }
 .dc-btn--text:hover, .dc-btn--text:focus-visible { background: none; color: inherit; border-bottom-width: var(--rule-loud); }
 .dc-btn--sm { font-size: 10px; padding: 7px 14px; }
 .dc-btn--lg { font-size: 14px; padding: 18px 28px; }
+/* The large button carries the picture frame's line. The padding gives the extra 2px back, so
+   its size is the same as with a base rule. */
+.dc-btn--lg:not(.dc-btn--text) { padding: 16px 26px; border-width: var(--rule-loud); }
 .dc-btn[disabled], .dc-btn[aria-disabled="true"] {
   background: var(--hatch); color: var(--ink); cursor: not-allowed;
 }
@@ -120,6 +126,14 @@ img, svg { display: block; max-width: 100%; }
 .dc-invert .dc-btn--fill:hover, .dc-invert .dc-btn--fill:focus-visible,
 .dc-invert .dc-btn--primary:hover, .dc-invert .dc-btn--primary:focus-visible { background: var(--ink); color: var(--ground); }
 .dc-invert .dc-btn--text { background: none; color: inherit; border-color: transparent; border-bottom-color: currentColor; }
+/* The large button's rule has no weight left to grow, so a press swaps the hover inversion
+   back. Without a hover state (touch) the tap itself inverts. Last, so it beats both hovers. */
+@media (hover: hover) {
+  .dc-btn--lg:active:not([disabled], [aria-disabled="true"]) { background: var(--ground); color: var(--ink); }
+  .dc-btn--lg:is(.dc-btn--fill, .dc-btn--primary):active:not([disabled], [aria-disabled="true"]),
+  .dc-invert .dc-btn--lg:active:not([disabled], [aria-disabled="true"]) { background: var(--ink); color: var(--ground); }
+  .dc-invert .dc-btn--lg:is(.dc-btn--fill, .dc-btn--primary):active:not([disabled], [aria-disabled="true"]) { background: var(--ground); color: var(--ink); }
+}
 @media (pointer: coarse) {
   .dc-btn { min-height: 44px; }
   .dc-btn--text { display: inline-flex; align-items: center; }
@@ -196,6 +210,11 @@ img, svg { display: block; max-width: 100%; }
 }
 
 /* ---------- imagery ---------- */
+/* A framed picture is the only place colour may appear (PICTURES.md). */
+.dc-frame { margin: 0; border: var(--rule-loud) solid currentColor; }
+.dc-frame > img, .dc-frame > svg { width: 100%; height: auto; }
+/* --hang: the picture runs off the top edge of its surface. Put it flush with that edge. */
+.dc-frame--hang { border-top: 0; }
 .dc-img-1bit { filter: grayscale(1) contrast(1000%); }
 .dc-img-slot { background: repeating-linear-gradient(135deg, #fff 0 2px, #000 2px 6px); }
 

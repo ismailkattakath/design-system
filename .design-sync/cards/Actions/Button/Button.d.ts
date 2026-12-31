@@ -6,7 +6,8 @@ export type DcButtonClass =
   | "dc-btn--primary" // 1.0 alias of dc-btn--fill
   | "dc-btn--text"    // chromeless — underline-only, for tertiary actions
   | "dc-btn--sm"      // 10px label, tighter padding
-  | "dc-btn--lg";     // 14px label, roomier padding
-// States are native: :hover inverts, :active thickens the rule to 4px, and the
+  | "dc-btn--lg";     // 14px label, roomier padding, 4px rule (matches dc-frame)
+// States are native: :hover inverts, :active thickens the rule to 4px (on
+// --lg, already 4px, it swaps the hover inversion back), and the
 // [disabled] / [aria-disabled="true"] attribute paints the 45° hatch.
 // Inside .dc-invert the button re-keys automatically — add no extra class.

@@ -1,5 +1,26 @@
 # Changelog
 
+## 2.0.0 — 2026-12-30
+
+One framed picture brings colour in, and the biggest headline gets its own face. Four
+rules change, so this is a major version.
+
+Breaking:
+
+- `.dc-display` is Big Shoulders Display 900, not Roboto Black, and no longer uppercases
+  its text: write it as it should read. Load the font (README § Usage).
+- `.dc-btn--lg` carries the 4px rule. Its padding gives the 2px back, so its size is
+  unchanged. A press swaps the hover inversion back, because the rule can't grow.
+- Law 1: colour is allowed inside a framed picture, and nowhere else.
+- Law 2: Big Shoulders Display for the one biggest headline or sign on a surface.
+
+New:
+
+- `.dc-frame`, the 4px picture frame, and `.dc-frame--hang`, a picture that runs off the
+  top edge of its surface.
+- `--font-display`.
+- `PICTURES.md`, the picture style. Charts and diagrams stay in characters.
+
 ## 1.1.1 — 2026-11-14
 
 - Fix: a `th.dc-num` header cell kept its 11px mono label size. 1.1.0 scoped `.dc-num` to `.dc-table .dc-num`, which out-ranked `.dc-table thead th` and set it to 14px. The 14px now applies to `tbody` only.
