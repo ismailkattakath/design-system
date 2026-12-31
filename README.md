@@ -2,8 +2,7 @@
 
 A two-value design system: pure black ink, pure white ground, nothing between.
 Typography is Roboto across its six shipped weights, with Roboto Mono for
-labels, metadata and code, and Big Shoulders for the one biggest headline.
-Colour has one home: a framed picture.
+labels, metadata and code. Colour has one home: a framed picture.
 
 ## The laws
 
@@ -12,9 +11,7 @@ Colour has one home: a framed picture.
    wholesale; it may never sit halfway. Colour is allowed inside a framed
    picture (`dc-frame`) and nowhere else.
 2. **Roboto, as shipped.** Thin 100 / Light 300 / Regular 400 / Medium 500 /
-   Bold 700 / Black 900. Never synthesised, stretched or outlined. One
-   exception: the biggest headline or sign on a surface is Big Shoulders
-   Display 900 (`dc-display`), once per surface.
+   Bold 700 / Black 900. Never synthesised, stretched or outlined.
 3. **Case is the third axis.** Uppercase carries structure (labels, eyebrows,
    nav, running heads); sentence case carries meaning (headlines, body). A
    short sign may take a capital on every word. Never a paragraph in caps.
@@ -71,7 +68,7 @@ Remove the red and the layout must still work.
 ## Usage
 
 ```html
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&family=Roboto+Mono:wght@400;500&family=Big+Shoulders+Display:wght@900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="duochrome.css">
 ```
 

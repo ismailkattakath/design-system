@@ -18,8 +18,7 @@ built by **`scripts/ds-bundle.py`** into `ds-bundle/`, matching the upload contr
 - `components/<Group>/<Name>/` → `<Name>.html` (self-contained preview card:
   real `dc-*` markup + `../../../styles.css`, no React/`_vendor`), `<Name>.prompt.md`
   (usage ref), `<Name>.d.ts` (documents the class API — not a React props type).
-- `fonts/` → self-hosted Roboto + Roboto Mono **variable** woff2, Big Shoulders
-  Display 900 + `fonts.css`.
+- `fonts/` → self-hosted Roboto + Roboto Mono **variable** woff2 + `fonts.css`.
 - `PICTURES.md` = **verbatim** `PICTURES.md`, the picture style.
 - `_ds_sync.json` → off-script content-hash anchor (`shape:"css-manual"`).
 
@@ -38,10 +37,8 @@ change, so a card, header or CSS change that breaks the upload fails CI.
 - Sources: `duochrome.css`, this file's taxonomy (group order and names),
   `conventions.md` (the README header), and the cards in `cards/<Group>/<Name>/`.
   Each card's `prompt.md` line 1 becomes its README index line.
-- Fonts: Google Fonts' latin subsets of Roboto (v51, variable), Roboto Mono
-  (v31, variable) and Big Shoulders Display (v24, 900 only), pinned by sha256 in
-  `flake.nix`. Not the newer "Big Shoulders" family: without an `opsz` setting it
-  serves the small-text cut.
+- Fonts: Google Fonts' latin variable subsets of Roboto (v51) and Roboto Mono
+  (v31), pinned by sha256 in `flake.nix`.
 - The build was checked byte for byte against the first hand-built upload
   (before 2.0.0).
 
@@ -55,7 +52,7 @@ the PNG, then `kill -9` (Chrome hangs on teardown after writing the screenshot).
 ## Known render warns
 
 None at 1.1.1, where all 13 cards rendered fully styled and graded `good`. The
-cards 2.0.0 touches (Frame, Button, Typescale, StateDevices) were checked in a
+cards 2.0.0 touches (Frame, Button, StateDevices) were checked in a
 print renderer, not Chrome: render them once in Chrome before the next upload.
 
 ## Re-sync risks (what a future run must watch)

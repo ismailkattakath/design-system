@@ -7,9 +7,9 @@ entirely in `styles.css`. `window.Duochrome` is intentionally empty.
 
 ## Setup — one stylesheet, no provider
 
-Load `styles.css` once at the app root. It `@import`s the self-hosted Roboto,
-Roboto Mono and Big Shoulders Display fonts and the real component CSS; nothing
-else is required — no provider, no theme object, no wrapper.
+Load `styles.css` once at the app root. It `@import`s the self-hosted Roboto +
+Roboto Mono fonts and the real component CSS; nothing else is required — no
+provider, no theme object, no wrapper.
 
 ```jsx
 import "./styles.css"; // fonts + all dc-* classes
@@ -29,8 +29,7 @@ If text renders in a system sans instead of Roboto, `styles.css` (or its font
    carried by the four devices below, never by colour. The one exception is
    inside a framed picture (`dc-frame`), in the style `PICTURES.md` defines.
 2. **Roboto as shipped**, weights 100/300/400/500/700/900; Roboto Mono for
-   labels, metadata, code. Never synthesise or stretch. The one biggest headline
-   or sign on a surface is Big Shoulders Display 900 (`dc-display`).
+   labels, metadata, code. Never synthesise or stretch.
 3. **Case is the third axis.** UPPERCASE carries structure (labels, eyebrows,
    nav) — use `dc-label`/`dc-meta`. Sentence case carries meaning (headlines,
    body). Never set a paragraph in caps. (`dc-*` label/button classes uppercase

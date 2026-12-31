@@ -1,7 +1,7 @@
 /* duochrome.css — Duochrome design system, v2.0.0
-   Two colours, Roboto, and one headline face. Ink #000, ground #fff, nothing between.
+   Two colours, one typeface. Ink #000, ground #fff, nothing between.
    Colour lives only inside a framed picture (.dc-frame, PICTURES.md).
-   Load Roboto + Roboto Mono + Big Shoulders Display (900) before this file. */
+   Load Roboto + Roboto Mono before this file. */
 
 :root {
   --ink: #000;
@@ -10,7 +10,6 @@
   /* "Roboto Fallback" is the metric-matched Arial below: the swap to Roboto reflows ~0px. */
   --font-sans: Roboto, "Roboto Fallback", Helvetica, Arial, sans-serif;
   --font-mono: "Roboto Mono", ui-monospace, monospace;
-  --font-display: "Big Shoulders Display", Impact, "Arial Narrow", sans-serif;  /* .dc-display only */
 
   --rule-hair: 1px;   /* list dividers */
   --rule-base: 2px;   /* panels, columns, controls */
@@ -70,8 +69,7 @@ img, svg { display: block; max-width: 100%; }
 .dc-invert :focus-visible { outline-color: var(--ground); }
 
 /* ---------- type ---------- */
-/* the one biggest headline or sign on a surface; under 1.03 the lines touch */
-.dc-display { font-family: var(--font-display); font-size: 150px; font-weight: 900; line-height: 1.03; letter-spacing: .004em; }
+.dc-display { font-size: 150px; font-weight: 900; line-height: .86; letter-spacing: -.045em; text-transform: uppercase; }
 .dc-h1 { font-size: 72px; font-weight: 700; line-height: 1.02; letter-spacing: -.03em; }
 .dc-h2 { font-size: 38px; font-weight: 700; line-height: 1.1; letter-spacing: -.02em; }
 .dc-h3 { font-size: 24px; font-weight: 700; line-height: 1.14; letter-spacing: -.02em; }

@@ -1,8 +1,7 @@
 // Duochrome type scale — apply ONE class to a text element (h1/p/span/etc.).
-// Roboto (sans) except dc-label & dc-meta (Roboto Mono, uppercase) and dc-display
-// (Big Shoulders Display).
+// Roboto (sans) except dc-label & dc-meta which are Roboto Mono, uppercase.
 export type DcTypeClass =
-  | "dc-display" // 150px / 900 Big Shoulders Display — the one biggest headline or sign
+  | "dc-display" // 150px / 900 — hero numerals & one-word statements, UPPERCASE
   | "dc-h1"      // 72px / 700
   | "dc-h2"      // 38px / 700
   | "dc-h3"      // 24px / 700

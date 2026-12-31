@@ -67,7 +67,7 @@
 
           # The Claude Design upload (ds-bundle/), built from duochrome.css, the upload header
           # the picture style and the committed cards (scripts/ds-bundle.py). The fonts are Google
-          # Fonts' latin subsets, pinned by hash.
+          # Fonts' latin variable subsets, pinned by hash.
           packages.ds-bundle =
             let
               src = lib.fileset.toSource {
@@ -88,14 +88,9 @@
                 url = "https://fonts.gstatic.com/s/robotomono/v31/L0x5DF4xlVMF-BfR8bXMIjhLq3-cXbKD.woff2";
                 sha256 = "2ed6ac9efae6d21f51b2946176a0eef79a4043d643f9ac976e66d7fc4d57803a";
               };
-              # Not "Big Shoulders": without an opsz setting that family serves the small-text cut.
-              display = pkgs.fetchurl {
-                url = "https://fonts.gstatic.com/s/bigshouldersdisplay/v24/fC1MPZJEZG-e9gHhdI4-NBbfd2ys3SjJCx12wPgf9g-_3F0YdSY8FFkwSDH92ZWI0g.woff2";
-                sha256 = "95eeb8f4e4dc4cea9a2599c96305760c4c55e80f5214e80d20bee55bca4289f2";
-              };
             in
             pkgs.runCommandLocal "ds-bundle" { nativeBuildInputs = [ pkgs.python3 ]; } ''
-              python3 -I ${./scripts/ds-bundle.py} ${src} "$out" ${roboto} ${mono} ${display}
+              python3 -I ${./scripts/ds-bundle.py} ${src} "$out" ${roboto} ${mono}
             '';
           # Every flake check builds it, so a change to duochrome.css, the header or a card that
           # breaks the upload fails CI.
