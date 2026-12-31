@@ -55,7 +55,7 @@ There are none. Words do the job, and the menu button's three lines are drawn in
 
 ## Logo
 
-`assets/Logos/logo.svg` is the name, hand-lettered, in ink. Put it on paper or on yellow, never on ink. Don't redraw it, recolour it or set the name in another font to stand in for it.
+`assets/Logos/logo.svg` is the name as outlines, in ink: the first name heavy, the family name thin. Put it on paper or on yellow, never on ink. Don't redraw it, recolour it or set the name in another font to stand in for it.
 
 ## Not in this system
 

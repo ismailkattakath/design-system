@@ -266,18 +266,19 @@ main > h2 { margin-top: var(--space-fluid-lg); padding-top: var(--space-4); bord
 .swatches li::before { height: 88px; margin-bottom: var(--space-2); border: var(--rule) solid var(--fg); background: var(--swatch); content: ""; }
 """
     pages = json.dumps([c[3] for c in cards]).replace("</", "<\\/").replace("<!--", "<\\!--")
+    # each example is its own window, so "vw" means the example's width; it reports its height
     script = f"""<script>
 const css = document.getElementById("css").textContent;
 const pages = {pages};
-for (const frame of document.querySelectorAll("iframe")) {{
-  const fit = () => {{
-    const doc = frame.contentDocument;
-    if (doc?.body) frame.style.height = `${{Math.ceil(doc.body.getBoundingClientRect().height) + 4}}px`;
-  }};
-  frame.addEventListener("load", () => {{ fit(); frame.contentDocument.fonts?.ready.then(fit); }});
-  frame.srcdoc = pages[frame.dataset.page].replace("__CSS__", () => css);
-  addEventListener("resize", fit);
-}}
+const tell = (i) => new ResizeObserver(() => parent.postMessage({{ i, height: document.body.offsetHeight }}, "*")).observe(document.body);
+const frames = [...document.querySelectorAll("iframe")];
+addEventListener("message", ({{ data }}) => {{
+  if (frames[data?.i]) frames[data.i].style.height = `${{Math.ceil(data.height) + 4}}px`;
+}});
+frames.forEach((frame, i) => {{
+  const page = pages[frame.dataset.page].replace("__CSS__", () => css);
+  frame.srcdoc = page.replace("</body>", () => `<script>(${{tell}})(${{i}})<\\/script></body>`);
+}});
 </script>
 """
     head = f'<meta name="viewport" content="width=device-width">\n<style id="css">{css}</style>\n<style>{own}</style>\n'
