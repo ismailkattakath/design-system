@@ -270,7 +270,7 @@ main > h2 { margin-top: var(--space-fluid-lg); padding-top: var(--space-4); bord
     script = f"""<script>
 const css = document.getElementById("css").textContent;
 const pages = {pages};
-const tell = (i) => new ResizeObserver(() => parent.postMessage({{ i, height: document.body.offsetHeight }}, "*")).observe(document.body);
+const tell = (i) => new ResizeObserver(() => parent.postMessage({{ i, height: document.body.getBoundingClientRect().height }}, "*")).observe(document.body);
 const frames = [...document.querySelectorAll("iframe")];
 addEventListener("message", ({{ data }}) => {{
   if (frames[data?.i]) frames[data.i].style.height = `${{Math.ceil(data.height) + 4}}px`;
