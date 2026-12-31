@@ -1,7 +1,8 @@
 """ds-bundle.py SRC OUT: check the design system, then build what it is looked at and sent as.
 
 OUT/project/      the upload for a Design System artifact on claude.ai. Its shape is that type's:
-                  tokens.json, README.md (BRAND.md), components/bundle.css, previews and guides.
+                  tokens.json, tokens.css, README.md (BRAND.md), components/bundle.css, previews
+                  and guides.
 OUT/gallery.html  every component on one page, drawn with the files of project/.
 
 styles.css owns every value. This script reads the tokens out of it, so nothing is written twice.
@@ -141,17 +142,33 @@ def build_tokens(css, usage, errors):
     return out, tokens
 
 
-def tokens_css(tokens):
-    """What claude.ai makes of tokens.json. The gallery loads it too, so it shows the same mix."""
-    lines = []
+def tokens_css(tokens, font_url):
+    """What claude.ai makes of tokens.json, laid out its way. It writes this file only when someone
+    edits there, and the synced system is read-only, so the upload brings its own."""
+
+    def declare(name, value):
+        return f"  --{name}: " + re.sub(r"^\{(.+)\}$", r"var(--\1)", value) + ";"
+
+    lines = [f"/* {TITLE} \u2014 generated from tokens.json */", ':root, [data-theme="light"] {']
+    lines += [declare(t["name"], t["value"]) for t in tokens["color"]["tokens"]]
+    lines += ["}", ":root {"]
     for family, body in tokens.items():
-        if not isinstance(body, dict) or "tokens" not in body:
-            continue
-        for t in body["tokens"]:
-            value = re.sub(r"^\{(.+)\}$", r"var(--\1)", t["value"])
-            lines.append(f"  --{t['name']}: {value};")
-    lines += [f"  --font-{k}: {v};" for k, v in tokens["type"]["families"].items()]
-    return ":root {\n" + "\n".join(lines) + "\n}\n"
+        if family != "color" and isinstance(body, dict) and "tokens" in body:
+            lines += [declare(t["name"], t["value"]) for t in body["tokens"]]
+    lines += [declare(f"font-{k}", v) for k, v in tokens["type"]["families"].items()]
+    lines.append("}")
+    for style in tokens["type"]["groups"][0]["styles"]:
+        tracking = f" letter-spacing: {style['letterSpacing']};" if "letterSpacing" in style else ""
+        lines.append(
+            f".{style['name']} {{ font-family: var(--font-{style['family']}); font-size: {style['fontSize']}; "
+            f"line-height: {style['lineHeight']}; font-weight: {style['fontWeight']};{tracking} }}"
+        )
+    font = tokens["type"]["fonts"][0]
+    lines.append(
+        f"@font-face {{ font-family: {font['family']}; font-weight: {font['weight']}; font-display: swap; "
+        f'src: url("{font_url}") format("woff2"); }}'
+    )
+    return "\n".join(lines) + "\n"
 
 
 def document(title, body, head=""):
@@ -233,8 +250,7 @@ def gallery(src, tokens, bundle, components):
     def md(text):
         return re.sub(r"<(/?)h([1-4])", lambda m: f"<{m[1]}h{min(int(m[2]) + 1, 6)}", markdown.markdown(text, extensions=["tables"]))
 
-    face = f'@font-face {{ font-family: Roboto; font-weight: 100 900; src: url("{data(src / "fonts/roboto.woff2", "font/woff2")}") format("woff2"); }}\n'
-    css = face + tokens_css(tokens) + bundle
+    css = tokens_css(tokens, data(src / "fonts/roboto.woff2", "font/woff2")) + bundle
     cards = []
     for name, group, _, body, guide in components:
         body = re.sub(r'src="\.\./\.\./(assets/[^"]+)"', lambda m: f'src="{data(src / m[1], "image/svg+xml")}"', body)
@@ -296,6 +312,8 @@ def main():
 
     tokens, values = build_tokens(plain, usage, errors)
     components = read_components(src, classes, errors)
+    if clash := sorted(classes & {s[0] for s in STYLES}):
+        errors.append(f"{clash} is both a class in styles.css and a type style in scripts/ds-bundle.py")
     check_docs(src, values, classes, components, errors)
     if undefined := sorted(set(re.findall(r"var\(--([\w-]+)\)", plain)) - set(re.findall(r"--([\w-]+):", plain))):
         errors.append(f"styles.css reads {undefined}, never set")
@@ -315,6 +333,7 @@ def main():
     shutil.copytree(src / "assets", project / "assets")
     shutil.copytree(src / "fonts", project / "fonts")
     (project / "tokens.json").write_text(json.dumps(tokens, indent=2, ensure_ascii=False) + "\n")
+    (project / "tokens.css").write_text(tokens_css(tokens, tokens["type"]["fonts"][0]["file"]))
     (project / "components" / "bundle.css").write_text(bundle)
     for name, _, marker, body, guide in components:
         d = project / "components" / name
