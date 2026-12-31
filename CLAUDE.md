@@ -26,6 +26,8 @@ cannot learn from the code. README.md says what the system is, BRAND.md how to d
 - A preview is a fragment: line 1 is its `@dsCard` marker, then markup, with layout for the stage
   only in its `<style>`. The build adds the document around it.
 - There is no JS package, so Claude Code's `/design-sync` converter has nothing to convert here.
-  Publish `ds-bundle/project/` as a Design System artifact instead, always to the same one.
+  Publish `ds-bundle/project/` as a Design System artifact instead, always to the same one,
+  with `"editing": "code"` in its index: that keeps its page read-only, so this repository stays the
+  one place to edit.
 - Commits and PRs carry no AI attribution (.claude/settings.json sets it; CI's no-ai-trailer
   step enforces it).

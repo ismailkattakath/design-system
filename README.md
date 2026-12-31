@@ -40,7 +40,8 @@ This writes two things into `ds-bundle/`:
 - `gallery.html`: every component on one page. Open it in a browser.
 - `project/`: the same system in the shape of a Design System on claude.ai. Its token file, fonts,
   previews and guides are all made from the files above. Ask Claude to publish that folder as your
-  design system, and to update the same one after each release.
+  design system, and to update the same one after each release. Its page there is read-only, so a
+  change is always made here.
 
 ## Licence
 
