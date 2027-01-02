@@ -16,7 +16,7 @@
   inputs = {
     repo-kit.url = "github:ismailkattakath/repo-kit";
     # One nixpkgs and one flake-parts for the whole fleet: follow the kit's.
-    nixpkgs.follows   =   "repo-kit/nixpkgs"  ;
+    nixpkgs.follows = "repo-kit/nixpkgs";
     flake-parts.follows = "repo-kit/flake-parts";
   };
 
