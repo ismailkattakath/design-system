@@ -6,6 +6,7 @@
 #                           generated-file drift checks
 #   nix run .#ds-bundle   → ./ds-bundle: gallery.html and the upload for claude.ai
 #   nix run .#write-files → regenerate .envrc, .editorconfig, devcontainer.json
+#   CI (.github/workflows/ci.yml) runs the same flake check behind the required `gate` job.
 #
 # styles.css is formatted by the same biome settings as kattakath/ismail-landing, which carries a
 # copy of it: the two must stay byte for byte the same.
@@ -15,7 +16,7 @@
   inputs = {
     repo-kit.url = "github:ismailkattakath/repo-kit";
     # One nixpkgs and one flake-parts for the whole fleet: follow the kit's.
-    nixpkgs.follows = "repo-kit/nixpkgs";
+    nixpkgs.follows   =   "repo-kit/nixpkgs"  ;
     flake-parts.follows = "repo-kit/flake-parts";
   };
 
